@@ -1,12 +1,12 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
-name: kflinux
+name: KFLinux
 # description will be included in the image's metadata
-description: This is my personal OS image.
+description: This is my personal OS image. 'KFLinux' means 'Kim Ujin's Fedora Linux'.
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
+base-image: ghcr.io/blue-build/base-images/fedora-kinoite
 image-version: latest # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
@@ -23,8 +23,23 @@ modules:
         - atim/starship
     install:
       packages:
-        - micro
-        - starship
+        - zsh
+        - python3
+        - python3-pip
+        - python3-devel
+        - ruby
+        - ruby-devel
+        - moby-engine
+        - docker-cli
+        - dotnet-sdk-10.0
+        - zig
+        - git
+        - /usr/bin/curl
+        - tar
+        - gcc
+        - gcc-c++
+        - make
+        - cmake
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -38,8 +53,48 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-          - org.gnome.Loupe
+          - com.google.Chrome
+          - com.discordapp.Discord
+          - com.valvesoftware.Steam
+          - org.prismlauncher.PrismLauncher
+          - com.obsproject.Studio
+          - net.lutris.Lutris
+          - com.usebottles.bottles
+          - org.pulseaudio.pavucontrol
+          - com.github.wwmm.easyeffects
+          - no.mifi.losslesscut
+          - org.kde.kdenlive
+          - org.surge_synth_team.surge-xt
+          - org.ardour.Ardour
+          - com.openutau.OpenUtau
+          - org.musescore.MuseScore
+          - org.milkytracker.MilkyTracker
+          - org.videolan.VLC
+          - com.spotify.Client
+          - net.davidotek.pupgui2
+          - com.bitwarden.desktop
+          - com.github.unrud.VideoDownloader
+          - org.flameshot.Flameshot
+          - org.kde.krita
+          - org.kde.kcalc
+          - com.github.jeromerobert.pdfarranger
+          - org.gnome.Papers
+          - org.kde.kclock
+          - io.github.thetumultuousunicornofdarkness.cpu-x
+          - top.akizip.akizip
+          - io.github.yairm210.unciv
+          - uk.co.powdertoy.tpt
+          - com.mojang.Minecraft
+          - org.mamedev.MAME
+          - io.beekeeperstudio.Studio
+          - org.getoutline.OutlineManager
+          - com.unity.UnityHub
+          - com.jetbrains.IntelliJ-IDEA-Community
+          - com.jetbrains.PyCharm-Community
+          - com.visualstudio.code
+          - ai.lmstudio.lm-studio
+          - ai.opencode.opencode
+          - org.wezfurlong.wezterm
       - scope: user # Also add Flathub user repo, but no user packages
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
