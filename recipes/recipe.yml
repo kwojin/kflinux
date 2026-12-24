@@ -34,12 +34,14 @@ modules:
         - dotnet-sdk-10.0
         - zig
         - git
-        - /usr/bin/curl
         - tar
         - gcc
         - gcc-c++
         - make
         - cmake
+        - fastfetch
+        - curl
+        - wget
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
